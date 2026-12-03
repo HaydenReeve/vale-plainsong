@@ -283,3 +283,14 @@
     echo hello
     ```
   contains: Plainsong.LeadMissing
+- name: a run that ends a file with no final newline
+  rule: Variation.yml
+  input: |-
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    One sentence again.
+  contains: Plainsong.Variation
