@@ -1,0 +1,8 @@
+# The paragraph under a heading tells a skimming reader the point of the section.
+# More than two sentences there hides the point.
+extends: metric
+message: "The lead under this heading runs %s sentences. Keep it to one, or two at most."
+level: warning
+scope: 'doc(:is(h1, h2, h3, h4, h5, h6) + p)'
+formula: sentences
+condition: "> 2.0"

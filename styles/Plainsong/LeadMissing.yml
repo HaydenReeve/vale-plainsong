@@ -1,0 +1,41 @@
+# A section opens with its pitch. This rule flags a heading that goes straight to a list,
+# a table, a quote, or a code block. A heading that goes straight to a subheading passes.
+extends: script
+message: "This section opens without a lead. Open it with a one-sentence pitch."
+level: suggestion
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  in_code := false
+  in_front := false
+  waiting := false
+  line_no := 0
+  offset := 0
+  for line in text.split(scope, "\n") {
+    line_no += 1
+    t := text.trim_space(line)
+    if line_no == 1 && t == "---" {
+      in_front = true
+    } else if in_front {
+      if t == "---" { in_front = false }
+    } else if text.has_prefix(t, "```") {
+      if !in_code && waiting {
+        matches = append(matches, {begin: offset, end: offset + len(line)})
+        waiting = false
+      }
+      in_code = !in_code
+    } else if in_code {
+      // inside a code block
+    } else if t == "" {
+      // blank
+    } else if text.has_prefix(t, "#") {
+      waiting = true
+    } else if waiting {
+      if text.has_prefix(t, "- ") || text.has_prefix(t, "|") || text.has_prefix(t, ">") || text.re_match(`^[0-9]+\. `, t) {
+        matches = append(matches, {begin: offset, end: offset + len(line)})
+      }
+      waiting = false
+    }
+    offset += len(line) + 1
+  }

@@ -1,0 +1,64 @@
+# A section reads as a lead and up to three blocks. A block is a paragraph, a list, a table,
+# a quote, or a code block, and the count starts again at every heading. This rule flags the
+# fifth block under one heading.
+extends: script
+message: "This is the fifth block under one heading. Keep a section to a lead and three blocks."
+level: suggestion
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  in_code := false
+  in_front := false
+  in_block := false
+  kind := ""
+  line_no := 0
+  offset := 0
+  count := 0
+  flagged := false
+  start_block := func(k, pos, length) {
+    if !(in_block && kind == k) && !(k == "list" && kind == "list") {
+      count += 1
+      if count == 5 && !flagged {
+        matches = append(matches, {begin: pos, end: pos + length})
+        flagged = true
+      }
+    }
+    in_block = true
+    kind = k
+  }
+  for line in text.split(scope, "\n") {
+    line_no += 1
+    t := text.trim_space(line)
+    if line_no == 1 && t == "---" {
+      in_front = true
+    } else if in_front {
+      if t == "---" { in_front = false }
+    } else if text.has_prefix(t, "```") {
+      if !in_code { start_block("code", offset, len(line)) }
+      in_code = !in_code
+      if !in_code { in_block = false }
+    } else if in_code {
+      // inside a code block
+    } else if t == "" {
+      in_block = false
+    } else if text.has_prefix(t, "#") {
+      count = 0
+      flagged = false
+      in_block = false
+      kind = ""
+    } else if text.has_prefix(t, "- ") || text.re_match(`^[0-9]+\. `, t) {
+      start_block("list", offset, len(line))
+    } else if text.has_prefix(t, "|") {
+      start_block("table", offset, len(line))
+    } else if text.has_prefix(t, ">") {
+      start_block("quote", offset, len(line))
+    } else {
+      if kind == "list" && in_block {
+        // a continuation line of a list item
+      } else {
+        start_block("para", offset, len(line))
+      }
+    }
+    offset += len(line) + 1
+  }

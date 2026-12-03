@@ -1,0 +1,8 @@
+# The lead under a heading is an elevator pitch: as short and plain as it can be
+# while it still carries the point of the section.
+extends: metric
+message: "The lead under this heading runs %s words. Can the pitch be shorter?"
+level: suggestion
+scope: 'doc(:is(h1, h2, h3, h4, h5, h6) + p)'
+formula: words
+condition: "> 30.0"

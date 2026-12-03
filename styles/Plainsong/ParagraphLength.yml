@@ -1,0 +1,7 @@
+# A paragraph of more than four sentences is hard to skim. Break it up, or move its items into a list.
+extends: metric
+message: "This paragraph has %s sentences. Keep it to four or fewer."
+level: warning
+scope: paragraph
+formula: sentences
+condition: "> 4.0"

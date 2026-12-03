@@ -1,0 +1,7 @@
+# Two sentences under a heading pass, and one reads faster.
+extends: metric
+message: "The lead under this heading runs %s sentences. Can it be tightened to one?"
+level: suggestion
+scope: 'doc(:is(h1, h2, h3, h4, h5, h6) + p)'
+formula: sentences
+condition: "== 2.0"

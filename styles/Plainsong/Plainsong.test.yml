@@ -1,0 +1,285 @@
+- name: a lead of three sentences is too long
+  rule: LeadLong.yml
+  input: |
+    # Title
+
+    First sentence here. Second sentence here. Third sentence here.
+  contains: Plainsong.LeadLong
+- name: a lead of two sentences is not too long
+  rule: LeadLong.yml
+  input: |
+    # Title
+
+    First sentence here. Second sentence here.
+  absent: Plainsong.LeadLong
+- name: a lead of two sentences draws a suggestion
+  rule: LeadTwo.yml
+  input: |
+    ## Section
+
+    First sentence here. Second sentence here.
+  contains: Plainsong.LeadTwo
+- name: a lead of one sentence passes
+  rule: LeadTwo.yml
+  input: |
+    ## Section
+
+    One sentence here.
+
+    A later paragraph. With two sentences.
+  absent: Plainsong.LeadTwo
+- name: a paragraph of five sentences is too long
+  rule: ParagraphLength.yml
+  input: |
+    One. Two. Three. Four. Five sentences here.
+  contains: Plainsong.ParagraphLength
+- name: a paragraph of four sentences passes
+  rule: ParagraphLength.yml
+  input: |
+    One. Two. Three. Four sentences here.
+  absent: Plainsong.ParagraphLength
+- name: a section of five paragraphs is too long
+  rule: SectionBlocks.yml
+  input: |
+    # Title
+
+    Lead.
+
+    Block one.
+
+    Block two.
+
+    Block three.
+
+    Block four.
+  contains: Plainsong.SectionBlocks
+- name: a lead and three blocks pass
+  rule: SectionBlocks.yml
+  input: |
+    # Title
+
+    Lead.
+
+    Block one.
+
+    Block two.
+
+    Block three.
+  absent: Plainsong.SectionBlocks
+- name: three paragraphs of one length in a row
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    One sentence again.
+  contains: Plainsong.Variation
+- name: a different length breaks the run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    Two sentences here. This is the second.
+
+    One sentence again.
+  absent: Plainsong.Variation
+- name: a list between paragraphs breaks the run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    - A list item.
+
+    One sentence again.
+  absent: Plainsong.Variation
+- name: a list counts as one block
+  rule: SectionBlocks.yml
+  input: |
+    # Title
+
+    Lead.
+
+    - Item one.
+    - Item two.
+    - Item three.
+
+    Block two.
+
+    Block three.
+  absent: Plainsong.SectionBlocks
+- name: a subheading starts a new count
+  rule: SectionBlocks.yml
+  input: |
+    # Title
+
+    Lead.
+
+    Block one.
+
+    Block two.
+
+    ## Sub
+
+    Lead.
+
+    Block one.
+
+    Block two.
+  absent: Plainsong.SectionBlocks
+- name: front matter is not counted as blocks
+  rule: SectionBlocks.yml
+  input: |
+    ---
+    name: sample
+
+    description: a sample
+
+    source: nowhere
+
+    extra: one
+
+    more: two
+    ---
+    # Title
+
+    Lead.
+
+    Block one.
+  absent: Plainsong.SectionBlocks
+- name: a table and a code block each count as one block
+  rule: SectionBlocks.yml
+  input: |
+    # Title
+
+    Lead.
+
+    | A | B |
+    | --- | --- |
+    | 1 | 2 |
+    | 3 | 4 |
+
+    ```text
+    line one
+
+    line two
+
+    line three
+    ```
+
+    Block three.
+  absent: Plainsong.SectionBlocks
+- name: paragraphs inside a code block do not make a run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    ```text
+    One sentence there.
+
+    One sentence again.
+    ```
+  absent: Plainsong.Variation
+- name: a table between paragraphs breaks the run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    | A | B |
+    | --- | --- |
+    | 1 | 2 |
+
+    One sentence again.
+  absent: Plainsong.Variation
+- name: front matter is not read as paragraphs
+  rule: Variation.yml
+  input: |
+    ---
+    name: one. two.
+
+    description: one. two.
+
+    source: one. two.
+    ---
+    # Title
+
+    One sentence here.
+  absent: Plainsong.Variation
+- name: a lead of forty words is too long for a pitch
+  rule: LeadWords.yml
+  input: |
+    # Title
+
+    This lead goes on and on about the section it opens, naming each thing the section holds, the reasons behind each of them, the people who asked for them, and the order in which a reader might want to meet them all.
+  contains: Plainsong.LeadWords
+- name: a short lead passes
+  rule: LeadWords.yml
+  input: |
+    # Title
+
+    Write instructions that hand the user's intent to another mind.
+  absent: Plainsong.LeadWords
+- name: a section that opens on a list has no lead
+  rule: LeadMissing.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    - Item one.
+    - Item two.
+  contains: Plainsong.LeadMissing
+- name: a heading that goes straight to a subheading passes
+  rule: LeadMissing.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Procedure
+
+    ### 1. First
+
+    Do the first thing.
+  absent: Plainsong.LeadMissing
+- name: a comment inside a code block is not a heading
+  rule: LeadMissing.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ```sh
+    # a comment
+    - not a list
+    ```
+  absent: Plainsong.LeadMissing
+- name: a section that opens on a code block has no lead
+  rule: LeadMissing.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    ```sh
+    echo hello
+    ```
+  contains: Plainsong.LeadMissing
