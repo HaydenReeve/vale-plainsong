@@ -1,4 +1,4 @@
-# vale-plainsong
+# Vale Plainsong
 
 These [Vale](https://vale.sh) rules hold Markdown to a tapered shape: a short pitch under each heading, then paragraphs sized for clarity.
 
