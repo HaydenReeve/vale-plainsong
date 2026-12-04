@@ -61,3 +61,7 @@ The cases live in `styles/Plainsong/Plainsong.test.yml`, and the same command ru
 ## Contribute
 
 Before your first commit, set up the hooks in `.githooks/README.md`, which block commits and pushes that contain personal or machine-specific data.
+
+## Licence
+
+These rules use the MIT licence, the same licence as Vale. See `LICENSE`.
