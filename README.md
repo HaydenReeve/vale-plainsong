@@ -56,7 +56,7 @@ Run the style's test cases from the repository root.
 vale test styles/Plainsong
 ```
 
-The cases live in `styles/Plainsong/Plainsong.test.yml`. CI runs the same command with Vale 3.28.1 on every push and pull request.
+The cases live in `styles/Plainsong/Plainsong.test.yml`. CI runs the same command with Vale 3.28.1 on every push and pull request, and lints this repository's Markdown with the same rules, failing on any warning.
 
 ## Contribute
 
