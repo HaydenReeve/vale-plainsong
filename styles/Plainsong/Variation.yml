@@ -14,6 +14,7 @@ script: |
   offset := 0
   para := ""
   para_start := 0
+  para_end := 0
   prev1 := -1
   prev2 := -1
   flush := func() {
@@ -22,7 +23,7 @@ script: |
       n := 0
       if found != undefined { n = len(found) }
       if n > 0 && n == prev1 && n == prev2 {
-        matches = append(matches, {begin: para_start, end: para_start + len(para)})
+        matches = append(matches, {begin: para_start, end: para_end})
       }
       prev2 = prev1
       prev1 = n
@@ -56,6 +57,7 @@ script: |
     } else {
       if para == "" { para_start = offset }
       para += line + " "
+      para_end = offset + len(line)
     }
     offset += len(line) + 1
   }
