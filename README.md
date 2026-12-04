@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="A four-line stave for each paragraph, with one square note per sentence. A fifth note falls off the last stave, flagged by ParagraphLength.">
+</p>
+
 # Vale Plainsong
 
 These [Vale](https://vale.sh) rules hold Markdown to a tapered shape: a short pitch under each heading, then paragraphs sized for clarity.
@@ -6,21 +10,28 @@ A reader skims the first paragraph under each heading and decides whether to rea
 
 The style suits documents with two audiences, such as instructions an agent reads in full and a maintainer skims.
 
-## The rules
+## See it work
 
-The `Plainsong` style holds seven rules.
+Vale flags a section that opens on a list and a paragraph that runs long.
 
-| Rule | Level | Flags |
-| --- | --- | --- |
-| `LeadMissing` | suggestion | A section that opens on a list, a table, a quote, or a code block |
-| `LeadLong` | warning | A lead of more than two sentences |
-| `LeadTwo` | suggestion | A lead of two sentences, which may tighten to one |
-| `LeadWords` | suggestion | A lead of more than 30 words |
-| `ParagraphLength` | warning | A paragraph of more than four sentences |
-| `SectionBlocks` | suggestion | The fifth block under one heading |
-| `Variation` | suggestion | The third paragraph in a row with the same sentence count |
+```md
+# Setup
 
-A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quotes, and code blocks each count as one block, starting with the lead, and the count starts again at every heading.
+- Install Vale.
+- Copy the style.
+
+## Configure
+
+Vale reads its settings from `.vale.ini` in the project root.
+
+The file names the folder that holds your styles. It also lists the styles each file type uses. You can set a minimum alert level there too. Most projects keep it short. Ours runs to six lines.
+```
+
+```text
+$ vale setup.md
+ 3:1   suggestion  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.LeadMissing
+ 10:1  warning     This paragraph has 5.00 sentences. Keep it to four or fewer.           Plainsong.ParagraphLength
+```
 
 ## Install
 
@@ -39,6 +50,22 @@ Change one rule's level, or switch it off, by naming it under `[*.md]`.
 Plainsong.LeadWords = NO
 Plainsong.ParagraphLength = error
 ```
+
+## The rules
+
+The `Plainsong` style holds seven rules.
+
+| Rule | Level | Flags |
+| --- | --- | --- |
+| `LeadMissing` | suggestion | A section that opens on a list, a table, a quote, or a code block |
+| `LeadLong` | warning | A lead of more than two sentences |
+| `LeadTwo` | suggestion | A lead of two sentences, which may tighten to one |
+| `LeadWords` | suggestion | A lead of more than 30 words |
+| `ParagraphLength` | warning | A paragraph of more than four sentences |
+| `SectionBlocks` | suggestion | The fifth block under one heading |
+| `Variation` | suggestion | The third paragraph in a row with the same sentence count |
+
+A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quotes, and code blocks each count as one block, starting with the lead, and the count starts again at every heading.
 
 ## Limits
 
