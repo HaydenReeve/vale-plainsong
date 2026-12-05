@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">Vale Plainsong</title>
-  <desc id="desc">Vale rules for tapered Markdown, drawn as plainchant. Each paragraph is a four-line stave and each sentence is a square note. The lead holds one note, the next three paragraphs hold three, four, and five, and the fifth note falls off the stave, flagged by ParagraphLength.</desc>
+  <desc id="desc">Vale rules for tapered Markdown, drawn as plainchant. Each paragraph is a four-line stave and each sentence is a square note. The lead holds one note, and the next paragraph holds five, so the fifth note falls off the stave, flagged by ParagraphLength.</desc>
 
   <defs>
     <g id="stave">
@@ -12,49 +12,35 @@
   <rect width="1200" height="400" rx="24" fill="#F4EFE4"/>
 
   <g id="title-block" transform="translate(64 0)">
-    <text x="0" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#7A6F60">A style for Vale</text>
-    <text x="0" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#1F1B16">Vale Plainsong</text>
-    <text x="0" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" fill="#3A332B">Open each section on a short lead,</text>
-    <text x="0" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" fill="#3A332B">then keep paragraphs to four sentences.</text>
-    <use href="#note" x="7" y="333"/>
-    <text x="26" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" fill="#7A6F60">one note per sentence, one stave per paragraph</text>
+    <text x="0" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#1F1B16">Vale Plainsong</text>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" fill="#3A332B">
+      <text x="0" y="214">Open each section on a</text>
+      <text x="0" y="266">short lead, then keep each</text>
+      <text x="0" y="318">paragraph to four sentences.</text>
+    </g>
   </g>
 
   <g id="project-proof" transform="translate(700 0)">
-    <text x="0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#1F1B16">## Configure</text>
+    <text x="0" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#1F1B16">## Configure</text>
 
     <!-- Lead: one sentence on a short stave -->
-    <g transform="translate(0 108)">
+    <g transform="translate(0 136)">
       <use href="#stave" transform="scale(90 1)"/>
       <use href="#note" x="45" y="12"/>
     </g>
 
-    <!-- Paragraph: three sentences -->
-    <g transform="translate(0 172)">
-      <use href="#stave" transform="scale(300 1)"/>
-      <use href="#note" x="38" y="16"/><use href="#note" x="113" y="8"/><use href="#note" x="188" y="12"/>
-    </g>
-
-    <!-- Paragraph: four sentences, the limit -->
-    <g transform="translate(0 236)">
-      <use href="#stave" transform="scale(300 1)"/>
-      <use href="#note" x="38" y="8"/><use href="#note" x="113" y="12"/><use href="#note" x="188" y="4"/><use href="#note" x="263" y="16"/>
-    </g>
-
     <!-- Paragraph: five sentences, flagged -->
-    <g transform="translate(0 300)">
+    <g transform="translate(0 216)">
       <use href="#stave" transform="scale(300 1)"/>
       <use href="#note" x="38" y="12"/><use href="#note" x="113" y="16"/><use href="#note" x="188" y="8"/><use href="#note" x="263" y="12"/>
       <path d="M300 0V24" stroke="#1F1B16" stroke-width="2"/>
       <rect x="331" y="9" width="14" height="14" fill="none" stroke="#B23A2E" stroke-width="3"/>
-      <text x="0" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#B23A2E">warning  Plainsong.ParagraphLength</text>
+      <text x="0" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#B23A2E">ParagraphLength</text>
     </g>
 
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#7A6F60" text-anchor="end">
-      <text x="436" y="127">lead</text>
-      <text x="436" y="191">3</text>
-      <text x="436" y="255">4</text>
-      <text x="436" y="319" fill="#B23A2E">5</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#7A6F60" text-anchor="end">
+      <text x="436" y="162">lead</text>
+      <text x="436" y="242" fill="#B23A2E">5</text>
     </g>
   </g>
 </svg>

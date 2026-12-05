@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="A four-line stave for each paragraph, with one square note per sentence. A fifth note falls off the last stave, flagged by ParagraphLength.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="A four-line stave for each paragraph, with one square note per sentence. The lead holds one note, and the next paragraph holds five, so the fifth note falls off the stave, flagged by ParagraphLength.">
 </p>
 
 # Vale Plainsong
@@ -24,21 +24,26 @@ Vale flags a section that opens on a list and a paragraph that runs long.
 
 Vale reads its settings from `.vale.ini` in the project root.
 
-The file names the folder that holds your styles. It also lists the styles each file type uses. You can set a minimum alert level there too. Most projects keep it short. Ours runs to six lines.
+The file names the folder that holds your styles. It also lists the styles each file type uses. You can set a minimum alert level there too. Most projects keep it short. Ours does too.
 ```
 
 ```text
 $ vale setup.md
+
+ setup.md
  3:1   suggestion  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.LeadMissing
  10:1  warning     This paragraph has 5.00 sentences. Keep it to four or fewer.           Plainsong.ParagraphLength
+
+✖ 0 errors, 1 warning and 1 suggestion in 1 file.
 ```
 
 ## Install
 
-Copy `styles/Plainsong/` into the folder your `StylesPath` names, then switch the style on.
+Add the style to `.vale.ini` as a package and run `vale sync`, or copy `styles/Plainsong/` into the folder your `StylesPath` names.
 
 ```ini
 StylesPath = styles
+Packages = https://github.com/HaydenReeve/vale-plainsong/releases/latest/download/Plainsong.zip
 
 [*.md]
 BasedOnStyles = Plainsong
@@ -53,14 +58,14 @@ Plainsong.ParagraphLength = error
 
 ## The rules
 
-The `Plainsong` style holds seven rules.
+The `Plainsong` style holds these rules.
 
 | Rule | Level | Flags |
 | --- | --- | --- |
 | `LeadMissing` | suggestion | A section that opens on a list, a table, a quote, or a code block |
 | `LeadLong` | warning | A lead of more than two sentences |
 | `LeadTwo` | suggestion | A lead of two sentences, which may tighten to one |
-| `LeadWords` | suggestion | A lead of more than 30 words |
+| `LeadWords` | suggestion | A lead longer than about 30 words |
 | `ParagraphLength` | warning | A paragraph of more than four sentences |
 | `SectionBlocks` | suggestion | The fifth block under one heading |
 | `Variation` | suggestion | The third paragraph in a row with the same sentence count |
@@ -69,7 +74,7 @@ A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quo
 
 ## Limits
 
-Know three limits before you trust a clean run.
+Know these limits before you trust a clean run.
 
 - **Lists that dodge a limit.** A long paragraph broken into list items passes the paragraph limit, and the list counts as one block. Keep a list for items that are a list.
 - **Other Markdown syntax.** `LeadMissing`, `SectionBlocks`, and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph.
@@ -83,11 +88,11 @@ Run the style's test cases from the repository root.
 vale test styles/Plainsong
 ```
 
-The cases live in `styles/Plainsong/Plainsong.test.yml`. CI runs the same command with Vale 3.28.1 on every push and pull request, and lints this repository's Markdown with the same rules, failing on any warning.
+CI runs the same command with a pinned Vale 3 release on every push and pull request. It also lints this repository's Markdown with the same rules and fails on any warning.
 
 ## Contribute
 
-Before your first commit, follow `.githooks/README.md` to set up the leak guard, which blocks commits and pushes that contain personal or machine-specific data.
+Before your first commit, switch on the [leak guard](.githooks/README.md#setup), which blocks commits and pushes that contain personal or machine-specific data.
 
 ## Licence
 
