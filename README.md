@@ -96,7 +96,7 @@ Each top-level folder has one job.
 
 - `src/` holds the `Plainsong` style, with its test cases beside the rules so they ship in the package.
 - `assets/` holds the README art.
-- `.github/` holds the CI and release workflows, plus the action that installs Vale.
+- `.github/` holds the CI and release workflows, the action that installs Vale, and the pull request template.
 - `.githooks/` holds the leak guard.
 
 ## Contribute
