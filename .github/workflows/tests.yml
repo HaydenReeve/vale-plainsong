@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/install-vale
       - name: Run the rule tests
-        run: vale test styles/Plainsong
+        run: vale test src/Plainsong
 
   docs:
     name: Docs lint

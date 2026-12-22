@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="A four-line stave for each paragraph, with one square note per sentence. The lead holds one note, and the next paragraph holds five, so the fifth note falls off the stave, flagged by ParagraphLength.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Square notes on a stave, one per sentence. A fifth note falls off the end, flagged by ParagraphLength.">
 </p>
 
 # Vale Plainsong
@@ -39,7 +39,7 @@ $ vale setup.md
 
 ## Install
 
-Add the style to `.vale.ini` as a package and run `vale sync`, or copy `styles/Plainsong/` into the folder your `StylesPath` names.
+Add the style to `.vale.ini` as a package and run `vale sync`, or copy `src/Plainsong/` into the folder your `StylesPath` names.
 
 ```ini
 StylesPath = styles
@@ -85,10 +85,19 @@ Know these limits before you trust a clean run.
 Run the style's test cases from the repository root.
 
 ```sh
-vale test styles/Plainsong
+vale test src/Plainsong
 ```
 
 CI runs the same command with a pinned Vale 3 release on every push and pull request. It also lints this repository's Markdown with the same rules and fails on any warning.
+
+## Layout
+
+Each top-level folder has one job.
+
+- `src/` holds the `Plainsong` style, with its test cases beside the rules so they ship in the package.
+- `assets/` holds the README art.
+- `.github/` holds the CI and release workflows, plus the action that installs Vale.
+- `.githooks/` holds the leak guard.
 
 ## Contribute
 
