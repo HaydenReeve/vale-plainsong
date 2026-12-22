@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Two staves with one square note per sentence. The fifth note falls off the second stave, flagged by ParagraphLength.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Square notes on a stave, one per sentence. A fifth note falls off the end, flagged by ParagraphLength.">
 </p>
 
 # Vale Plainsong
