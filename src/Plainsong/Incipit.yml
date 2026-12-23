@@ -1,7 +1,8 @@
-# Two sentences under a heading pass, and one reads faster.
-extends: metric
+# A lead of two sentences draws a suggestion, because one sentence reads faster.
+extends: script
 message: "The lead under this heading runs %s sentences. Can it be tightened to one?"
 level: suggestion
-scope: 'doc(:is(h1, h2, h3, h4, h5, h6) + p)'
-formula: sentences
-condition: "== 2.0"
+scope: 'raw & doc(:heading:not(blockquote *) + p)'
+script: |
+  prose := import("Plainsong/prose")
+  matches := prose.length(scope, 2, 2)

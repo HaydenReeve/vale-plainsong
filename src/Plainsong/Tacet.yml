@@ -1,0 +1,12 @@
+# A section opens with its pitch. This rule flags a heading that goes straight to a list, a table, a quote,
+# a code block, or a subheading. It also flags an image or an embed that stands where the pitch belongs.
+extends: existence
+message: "This section opens without a lead. Open it with a one-sentence pitch."
+level: warning
+nonword: true
+scope:
+  - 'raw & doc(:heading:not(blockquote *):has(+ :is(ul, ol, table, blockquote, pre, section)))'
+  - 'raw & doc(:heading:not(blockquote *) + p)'
+tokens:
+  - '\A\s*#{1,6}\s[^\n]*'
+  - '\A!\[(?:\[[^\]]*\]\]|[^\]]*\]\([^)]*\))\s*\z'
