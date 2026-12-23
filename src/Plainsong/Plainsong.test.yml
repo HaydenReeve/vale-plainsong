@@ -1,17 +1,30 @@
-- name: a lead of three sentences is too long
-  rule: IncipitWarning.yml
+- name: a paragraph of five sentences is too long
+  rule: Fermata.yml
   input: |
-    # Title
-
-    First sentence here. Second sentence here. Third sentence here.
-  contains: Plainsong.IncipitWarning
-- name: a lead of two sentences is not too long
-  rule: IncipitWarning.yml
+    One. Two. Three. Four. Five sentences here.
+  contains: Plainsong.Fermata
+- name: a paragraph of four sentences passes
+  rule: Fermata.yml
   input: |
-    # Title
+    One. Two. Three. Four sentences here.
+  absent: Plainsong.Fermata
+- name: a long paragraph in a quote passes
+  rule: Fermata.yml
+  input: |
+    > One. Two. Three. Four. Five sentences here.
+  absent: Plainsong.Fermata
+- name: the second paragraph of a list item can run too long
+  rule: Fermata.yml
+  input: |
+    - An item.
 
-    First sentence here. Second sentence here.
-  absent: Plainsong.IncipitWarning
+      One. Two. Three. Four. Five sentences here.
+  contains: Plainsong.Fermata
+- name: a sentence in underscores counts
+  rule: Fermata.yml
+  input: |
+    Run it. Stop. _Go home now._ Take care. Rest well.
+  contains: Plainsong.Fermata
 - name: a lead of two sentences draws a suggestion
   rule: Incipit.yml
   input: |
@@ -28,16 +41,68 @@
 
     A later paragraph. With two sentences.
   absent: Plainsong.Incipit
-- name: a paragraph of five sentences is too long
-  rule: Fermata.yml
+- name: a file name and an abbreviation end no sentence
+  rule: Incipit.yml
   input: |
-    One. Two. Three. Four. Five sentences here.
-  contains: Plainsong.Fermata
-- name: a paragraph of four sentences passes
-  rule: Fermata.yml
+    ## Section
+
+    The tool reads `a.b` and setup.md first, e.g. for its paths.
+  absent: Plainsong.Incipit
+- name: a footnote mark after a full stop still ends the sentence
+  rule: Incipit.yml
   input: |
-    One. Two. Three. Four sentences here.
-  absent: Plainsong.Fermata
+    ## Section
+
+    The tide turns at noon.[^1] The boats leave then.
+
+    [^1]: The harbour notice.
+  contains: Plainsong.Incipit
+- name: a lead inside a quote is not a lead
+  rule: Incipit.yml
+  input: |
+    # Title
+
+    Lead.
+
+    > ## Quoted
+    >
+    > First sentence here. Second sentence here.
+  absent: Plainsong.Incipit
+- name: an image inside a sentence ends no sentence
+  rule: Incipit.yml
+  input: |
+    ## Section
+
+    Click the ![gear](gear.png) icon to open the settings.
+  absent: Plainsong.Incipit
+- name: an "etc." before a lower-case word ends no sentence
+  rule: Incipit.yml
+  input: |
+    ## Section
+
+    Copy the notes, scripts, etc. to the shared folder.
+  absent: Plainsong.Incipit
+- name: a comment inside a lead is not a sentence
+  rule: Incipit.yml
+  input: |
+    ## Section
+
+    The tide turns at noon. <!-- Check the table. -->
+  absent: Plainsong.Incipit
+- name: a lead of three sentences is too long
+  rule: IncipitWarning.yml
+  input: |
+    # Title
+
+    First sentence here. Second sentence here. Third sentence here.
+  contains: Plainsong.IncipitWarning
+- name: a lead of two sentences is not too long
+  rule: IncipitWarning.yml
+  input: |
+    # Title
+
+    First sentence here. Second sentence here.
+  absent: Plainsong.IncipitWarning
 - name: a section of five paragraphs is too long
   rule: Medley.yml
   input: |
@@ -66,41 +131,6 @@
 
     Block three.
   absent: Plainsong.Medley
-- name: three paragraphs of one length in a row
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    One sentence again.
-  contains: Plainsong.Variation
-- name: a different length breaks the run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    Two sentences here. This is the second.
-
-    One sentence again.
-  absent: Plainsong.Variation
-- name: a list between paragraphs breaks the run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    - A list item.
-
-    One sentence again.
-  absent: Plainsong.Variation
 - name: a list counts as one block
   rule: Medley.yml
   input: |
@@ -177,6 +207,192 @@
 
     Block three.
   absent: Plainsong.Medley
+- name: a section that opens on a list has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    * Item one.
+    * Item two.
+  contains: Plainsong.Tacet
+- name: a section that opens on a table has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    | A | B |
+    | --- | --- |
+    | 1 | 2 |
+  contains: Plainsong.Tacet
+- name: a section that opens on a quote has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    > A quote.
+  contains: Plainsong.Tacet
+- name: a section that opens on a code block has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Section
+
+    ```sh
+    echo hello
+    ```
+  contains: Plainsong.Tacet
+- name: a section that opens on a subheading has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Procedure
+
+    ### 1. First
+
+    Do the first thing.
+  contains: Plainsong.Tacet
+- name: a section that opens on an image has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    ![A map of the harbour](harbour.png)
+
+    Later text.
+  contains: Plainsong.Tacet
+- name: a section that opens on an embed has no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    ![[harbour.png]]
+
+    Later text.
+  contains: Plainsong.Tacet
+- name: a comment before a list is not a lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    <!-- Fill this in. -->
+
+    - Item one.
+  contains: Plainsong.Tacet
+- name: a sentence that holds an image is a lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    The light ![lamp](lamp.png) shows when the tide turns.
+  absent: Plainsong.Tacet
+- name: a heading with nothing under it passes
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ## Later
+  absent: Plainsong.Tacet
+- name: a comment inside a code block is not a heading
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    ```sh
+    # a comment
+    - not a list
+    ```
+  absent: Plainsong.Tacet
+- name: a comment in front matter is not a heading
+  rule: Tacet.yml
+  input: |
+    ---
+    # a comment
+    tags:
+      - one
+    ---
+    # Title
+
+    Lead.
+  absent: Plainsong.Tacet
+- name: a heading inside a quote needs no lead
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+    > ## Quoted
+    >
+    > - Item one.
+  absent: Plainsong.Tacet
+- name: an indented heading needs a lead too
+  rule: Tacet.yml
+  input: |
+    # Title
+
+    Lead.
+
+      ## Section
+
+    - Item one.
+  contains: Plainsong.Tacet
+- name: three paragraphs of one length in a row
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    One sentence again.
+  contains: Plainsong.Variation
+- name: a different length breaks the run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    Two sentences here. This is the second.
+
+    One sentence again.
+  absent: Plainsong.Variation
+- name: a list between paragraphs breaks the run
+  rule: Variation.yml
+  input: |
+    # Title
+
+    One sentence here.
+
+    One sentence there.
+
+    - A list item.
+
+    One sentence again.
+  absent: Plainsong.Variation
 - name: paragraphs inside a code block do not make a run
   rule: Variation.yml
   input: |
@@ -219,70 +435,6 @@
 
     One sentence here.
   absent: Plainsong.Variation
-- name: a lead of forty words is too long for a pitch
-  rule: LeadWords.yml
-  input: |
-    # Title
-
-    This lead goes on and on about the section it opens, naming each thing the section holds, the reasons behind each of them, the people who asked for them, and the order in which a reader might want to meet them all.
-  contains: Plainsong.LeadWords
-- name: a short lead passes
-  rule: LeadWords.yml
-  input: |
-    # Title
-
-    Write instructions that hand the user's intent to another mind.
-  absent: Plainsong.LeadWords
-- name: a section that opens on a list has no lead
-  rule: LeadMissing.yml
-  input: |
-    # Title
-
-    Lead.
-
-    ## Section
-
-    - Item one.
-    - Item two.
-  contains: Plainsong.LeadMissing
-- name: a heading that goes straight to a subheading passes
-  rule: LeadMissing.yml
-  input: |
-    # Title
-
-    Lead.
-
-    ## Procedure
-
-    ### 1. First
-
-    Do the first thing.
-  absent: Plainsong.LeadMissing
-- name: a comment inside a code block is not a heading
-  rule: LeadMissing.yml
-  input: |
-    # Title
-
-    Lead.
-
-    ```sh
-    # a comment
-    - not a list
-    ```
-  absent: Plainsong.LeadMissing
-- name: a section that opens on a code block has no lead
-  rule: LeadMissing.yml
-  input: |
-    # Title
-
-    Lead.
-
-    ## Section
-
-    ```sh
-    echo hello
-    ```
-  contains: Plainsong.LeadMissing
 - name: a run that ends a file with no final newline
   rule: Variation.yml
   input: |-

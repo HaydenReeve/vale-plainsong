@@ -1,0 +1,58 @@
+// Reads a paragraph or list item as written, for the rules that count sentences and words.
+text := import("text")
+vale := import("vale")
+
+// Each of these reads as one word, or as part of one, and a full stop inside it ends no sentence.
+one_word := vale.regex(text.join([
+  "`[^`]*`",
+  `!?\[\[[^\]]*\]\]`,
+  `!?\[(?=[^\[\]]*\][(\[])`,
+  `\](?:\([^)]*\)|\[[^\]]*\])`,
+  `https?://[^\s)>\]]*[^\s)>\].,;:!?'"]`,
+  `\b(?i:e\.g|i\.e|vs|cf|approx|incl)\.|\betc\.(?=\s+\p{Ll})`,
+  `\d[.,:]\d`,
+  `\w\.\w{2,}`
+], "|"))
+
+// Comments, list markers, emphasis, and footnote references are not words.
+markup := vale.regex(`(?s)<!--.*?-->|\A\s*(?:[-*+]|\d+[.)])\s+(?:\[.\]\s+)?|\*+|~~|(?<!\w)_+|_+(?!\w)|\[\^[^\]\s]+\]`)
+
+// Writes over every match, one byte for one byte, so each position in the result is a position in the text.
+cover := func(s, pattern, with) {
+  out := []
+  last := 0
+  for m in pattern.find(s) {
+    out = append(out, s[last:m[0].begin], text.repeat(with, m[0].end - m[0].begin))
+    last = m[0].end
+  }
+  return text.join(append(out, s[last:]), "")
+}
+
+word := vale.regex(`[\p{L}\p{N}][\p{L}\p{N}'’_-]*`)
+words := func(s) { return len(word.find(s)) }
+
+sentences := func(block) {
+  out := []
+  for s in vale.sentences(cover(cover(block, one_word, "x"), markup, " ")) {
+    n := words(s.text)
+    if n > 0 { out = append(out, {begin: s.begin, end: s.end, text: s.text, words: n}) }
+  }
+  return out
+}
+
+// Adds a match when `n` is at least `least`, and at most `most` where the rule sets an upper limit.
+flag := func(matches, n, least, most, begin, end) {
+  if n < least || (most != undefined && n > most) { return matches }
+  return append(matches, {begin: begin, end: end, args: [string(n)]})
+}
+
+export {
+  words: words,
+  sentences: sentences,
+  flag: flag,
+
+  // Matches a block whose count of sentences is in range.
+  length: func(block, least, most) {
+    return flag([], len(sentences(block)), least, most, 0, len(block))
+  }
+}

@@ -31,10 +31,10 @@ The file names the folder that holds your styles. It also lists the styles each 
 $ vale setup.md
 
  setup.md
- 3:1   suggestion  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.LeadMissing
- 10:1  warning     This paragraph has 5.00 sentences. Keep it to four or fewer.           Plainsong.Fermata
+ 1:1   warning  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.Tacet
+ 10:1  warning  This paragraph has 5 sentences. Keep it to four or fewer.              Plainsong.Fermata
 
-✖ 0 errors, 1 warning and 1 suggestion in 1 file.
+✖ 0 errors, 2 warnings and 0 suggestions in 1 file.
 ```
 
 ## Install
@@ -49,10 +49,10 @@ Packages = https://github.com/HaydenReeve/vale-plainsong/releases/latest/downloa
 BasedOnStyles = Plainsong
 ```
 
-Change one rule's level, or switch it off, by naming it under `[*.md]`.
+The rules need Vale 3.32.0 or later. To change one rule's level, or switch it off, name it under `[*.md]`.
 
 ```ini
-Plainsong.LeadWords = NO
+Plainsong.Medley = NO
 Plainsong.Fermata = error
 ```
 
@@ -65,9 +65,8 @@ The `Plainsong` style holds these rules.
 | `Fermata` | warning | A paragraph of more than four sentences |
 | `Incipit` | suggestion | A lead of two sentences, which may tighten to one |
 | `IncipitWarning` | warning | A lead of more than two sentences |
-| `LeadMissing` | suggestion | A section that opens on a list, a table, a quote, or a code block |
-| `LeadWords` | suggestion | A lead longer than about 30 words |
 | `Medley` | suggestion | The fifth block under one heading |
+| `Tacet` | warning | A section that opens on a list, a table, a quote, a code block, a lone image, or a subheading |
 | `Variation` | suggestion | The third paragraph in a row with the same sentence count |
 
 A Vale rule has one level, so a higher level is a separate rule, such as `IncipitWarning`. To switch a check off, switch off each of its rules.
@@ -79,8 +78,9 @@ A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quo
 Know these limits before you trust a clean run.
 
 - **Lists that dodge a limit.** A long paragraph broken into list items passes the paragraph limit, and the list counts as one block. Keep a list for items that are a list.
-- **Other Markdown syntax.** `LeadMissing`, `Medley`, and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph.
-- **Sentence counts.** `Variation` counts a sentence at each full stop, question mark, or exclamation mark followed by a space or a line end, so an abbreviation such as "e.g." adds one. `IncipitWarning`, `Incipit`, and `Fermata` use Vale's own sentence count, so the two can differ.
+- **Other Markdown syntax.** `Medley` and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph. `Tacet` misses a heading underlined with `===` or `---`, and takes a linked image or a row of images for a lead.
+- **Abbreviations.** One before a capital letter or a number, such as "Fig. 3", can count as the end of a sentence.
+- **Sentence counts.** `Variation` counts a sentence at each full stop, question mark, or exclamation mark followed by a space or a line end, so an abbreviation such as "e.g." adds one. `Fermata`, `Incipit`, and `IncipitWarning` use Vale's own sentence count, so the two can differ.
 
 ## Test
 
@@ -96,7 +96,7 @@ CI runs the same command with a pinned Vale 3 release on every push and pull req
 
 Each top-level folder has one job.
 
-- `src/` holds the `Plainsong` style, with its test cases beside the rules so they ship in the package.
+- `src/` holds the `Plainsong` style. The `.tengo` files hold the code its rules share. The test cases are in the same folder, so they ship in the package.
 - `assets/` holds the README art.
 - `.github/` holds the CI and release workflows, the action that installs Vale, and the pull request template.
 - `.githooks/` holds the leak guard.

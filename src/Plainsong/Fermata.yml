@@ -1,7 +1,8 @@
 # A paragraph of more than four sentences is hard to skim. Break it up, or move its items into a list.
-extends: metric
+extends: script
 message: "This paragraph has %s sentences. Keep it to four or fewer."
 level: warning
-scope: paragraph
-formula: sentences
-condition: "> 4.0"
+scope: 'raw & doc(p:not(li > p:first-child):not(blockquote p))'
+script: |
+  prose := import("Plainsong/prose")
+  matches := prose.length(scope, 5, undefined)
