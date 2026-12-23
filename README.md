@@ -6,13 +6,13 @@
 
 These [Vale](https://vale.sh) rules hold Markdown to a tapered shape: a short pitch under each heading, then paragraphs sized for clarity.
 
-A reader skims the first paragraph under each heading and decides whether to read on. Tapered writing puts the point of a section in that paragraph, as short and plain as it can be while it still makes the point. The paragraphs after it run to four sentences or fewer, and no three in a row share a sentence count.
+A reader skims the first paragraph under each heading and decides whether to read on. Tapered writing puts the point of a section in that paragraph, as short and plain as it can be while it still makes the point. The paragraphs after it run to four sentences or fewer, and paragraphs and sentences in a row vary in shape.
 
 The style suits documents with two audiences, such as instructions an agent reads in full and a maintainer skims.
 
 ## See it work
 
-Vale flags a section that opens on a list and a paragraph that runs long.
+Vale flags a section that opens on a list, and a long paragraph whose sentences are all built the same way.
 
 ```md
 # Setup
@@ -31,10 +31,11 @@ The file names the folder that holds your styles. It also lists the styles each 
 $ vale setup.md
 
  setup.md
- 1:1   warning  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.Tacet
- 10:1  warning  This paragraph has 5 sentences. Keep it to four or fewer.              Plainsong.Fermata
+ 1:1   warning  This section opens without a lead. Open it with a one-sentence pitch.                             Plainsong.Tacet
+ 10:1  warning  This paragraph has 5 sentences. Keep it to four or fewer.                                         Plainsong.Fermata
+ 10:1  warning  5 sentences in a row split into the same number of parts at commas and dashes. Vary one of them.  Plainsong.StrophicWarning
 
-✖ 0 errors, 2 warnings and 0 suggestions in 1 file.
+✖ 0 errors, 3 warnings and 0 suggestions in 1 file.
 ```
 
 ## Install
@@ -62,25 +63,30 @@ The `Plainsong` style holds these rules.
 
 | Rule | Level | Flags |
 | --- | --- | --- |
+| `Cadence` | suggestion | Three paragraphs in a row of about the same height, wrapped at 120 characters |
+| `CadenceWarning` | warning | Four in a row |
+| `CadenceError` | error | Five or more in a row |
 | `Fermata` | warning | A paragraph of more than four sentences |
 | `Incipit` | suggestion | A lead of two sentences, which may tighten to one |
 | `IncipitWarning` | warning | A lead of more than two sentences |
 | `Medley` | suggestion | The fifth block under one heading |
+| `Monotone` | suggestion | Four sentences in a row in one paragraph, where the longest has at most a quarter more words than the shortest |
+| `MonotoneWarning` | warning | Five or more in a row |
+| `Strophic` | suggestion | Four sentences in a row in one paragraph that split into the same number of parts at commas, colons, semicolons, and dashes |
+| `StrophicWarning` | warning | Five or more in a row |
 | `Tacet` | warning | A section that opens on a list, a table, a quote, a code block, a lone image, or a subheading |
-| `Variation` | suggestion | The third paragraph in a row with the same sentence count |
 
 A Vale rule has one level, so a higher level is a separate rule, such as `IncipitWarning`. To switch a check off, switch off each of its rules.
 
-A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quotes, and code blocks each count as one block, starting with the lead, and the count starts again at every heading.
+A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quotes, and code blocks each count as one block, starting with the lead, and the count starts again at every heading. A one-line paragraph ends a `Cadence` run.
 
 ## Limits
 
 Know these limits before you trust a clean run.
 
 - **Lists that dodge a limit.** A long paragraph broken into list items passes the paragraph limit, and the list counts as one block. Keep a list for items that are a list.
-- **Other Markdown syntax.** `Medley` and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph. `Tacet` misses a heading underlined with `===` or `---`, and takes a linked image or a row of images for a lead.
+- **Other Markdown syntax.** `Medley` knows `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph. `Tacet` misses a heading underlined with `===` or `---`, and takes a linked image or a row of images for a lead.
 - **Abbreviations.** One before a capital letter or a number, such as "Fig. 3", can count as the end of a sentence.
-- **Sentence counts.** `Variation` counts a sentence at each full stop, question mark, or exclamation mark followed by a space or a line end, so an abbreviation such as "e.g." adds one. `Fermata`, `Incipit`, and `IncipitWarning` use Vale's own sentence count, so the two can differ.
 
 ## Test
 

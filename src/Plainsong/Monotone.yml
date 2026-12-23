@@ -1,0 +1,8 @@
+# Sentences of one length in a row read as a drone. This rule compares the number of words in each.
+extends: script
+message: "%s sentences in a row are about the same length. Vary one of them."
+level: suggestion
+scope: raw & doc(p) & ~doc(li, blockquote)
+script: |
+  rhythm := import("Plainsong/rhythm")
+  matches := rhythm.length(scope, 4, 4)

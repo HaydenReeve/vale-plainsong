@@ -1,0 +1,125 @@
+// Finds paragraphs in a row of about the same height, and sentences in a row of the same length or number of parts.
+text := import("text")
+vale := import("vale")
+prose := import("Plainsong/prose")
+
+// The size of the run that starts at `i`. Each item holds the numbers to compare in `shape`, and `alike` reads
+// the lowest and highest of each number so far. An `undefined` item ends the run.
+run := func(items, i, alike) {
+  low := {}
+  high := {}
+  n := 0
+  for x in items[i:] {
+    if x == undefined { break }
+    for key, value in x.shape {
+      if n == 0 || value < low[key] { low[key] = value }
+      if n == 0 || value > high[key] { high[key] = value }
+    }
+    if !alike(low, high) { break }
+    n++
+  }
+  return n
+}
+
+// One match over the first of the longest runs in a paragraph's sentences.
+longest := func(block, shape, least, most, alike) {
+  s := []
+  for x in prose.sentences(block) { s = append(s, {begin: x.begin, end: x.end, shape: shape(x)}) }
+  at := 0
+  size := 0
+  for i, _ in s {
+    n := run(s, i, alike)
+    if n > size {
+      at = i
+      size = n
+    }
+  }
+  return size == 0 ? [] : prose.flag([], size, least, most, s[at].begin, s[at + size - 1].end)
+}
+
+// A dash, or a comma, colon, or semicolon with a space after it.
+pause := vale.regex(`—|\s(?:–|--|-)(?=\s)|[:;,](?=["'”’)\]_]*\s)`)
+
+// How many parts the pauses split a sentence into. A one-word label, such as "A1.", has none, so it ends a run.
+parts := func(sentence) {
+  if sentence.words < 2 { return 0 }
+  n := 0
+  start := 0
+  for m in pause.find(sentence.text) {
+    if prose.words(sentence.text[start:m[0].begin]) > 0 { n++ }
+    start = m[0].end
+  }
+  return prose.words(sentence.text[start:]) > 0 ? n + 1 : n
+}
+
+// The length of each line a reader sees when the text wraps at `width` characters. A link counts only its text.
+wrap := func(source, width) {
+  s := text.re_replace(`!?\[\[(?:[^\]|]*\|)?([^\]]*)\]\]`, source, "$1")
+  s = text.re_replace(`!?\[([^\[\]]*)\](?:\([^)]*\)|\[[^\]]*\])`, s, "$1")
+  s = text.re_replace(`(?s)<!--.*?-->|\[\^[^\]]*\]|\*\*|__|` + "`", s, "")
+  out := []
+  n := 0
+  for word in text.fields(s) {
+    w := vale.width(word)
+    if n > 0 && n + 1 + w > width {
+      out = append(out, n)
+      n = 0
+    }
+    n += n > 0 ? w + 1 : w
+  }
+  return append(out, n)
+}
+
+// A body paragraph of two lines or more. A last line that fills a tenth of the width or less may not wrap for a reader,
+// so a paragraph of three lines or more that ends on one counts as either height.
+// Everything else, such as a list, a quote, or a lone image, returns `undefined`.
+height := func(block, source, width) {
+  if block.kind != "p" || block.list_depth >= 0 { return undefined }
+  if text.re_match(`\A\s*(?:>|%%|\[\^|!\[[^\n]*\]\]?(?:\([^)]*\))?\s*\z)`, source) { return undefined }
+  lines := wrap(source, width)
+  n := len(lines)
+  if n < 2 { return undefined }
+  last := lines[n - 1]
+  return {
+    fewest: last * 10 <= width && n > 2 ? n - 1 : n,
+    most: n,
+    size: (n - 1) * width + last
+  }
+}
+
+export {
+  // Sentences whose longest has at most a quarter more words than the shortest.
+  length: func(block, least, most) {
+    shape := func(s) { return {words: s.words} }
+    return longest(block, shape, least, most, func(low, high) { return high.words * 100 <= low.words * 125 })
+  },
+
+  // Sentences that split into the same number of parts.
+  build: func(block, least, most) {
+    shape := func(s) { return {parts: parts(s)} }
+    return longest(block, shape, least, most, func(low, high) { return low.parts > 0 && low.parts == high.parts })
+  },
+
+  // Paragraphs of about the same height, with one match on the first line of each.
+  height: func(page, blocks, width, least, most) {
+    items := []
+    for b in blocks {
+      source := page[b.begin:b.end]
+      shape := height(b, source, width)
+      line := text.split(source, "\n")[0]
+      items = append(items, shape == undefined ? undefined : {begin: b.begin, end: b.begin + len(line), shape: shape, size: 0})
+    }
+    alike := func(low, high) {
+      return high.fewest <= low.most && (high.size - low.size) * 100 <= width * 85
+    }
+    for i, _ in items {
+      n := run(items, i, alike)
+      for x in items[i:i + n] { if n > x.size { x.size = n } }
+    }
+    out := []
+    for x in items {
+      if x != undefined { out = prose.flag(out, x.size, least, most, x.begin, x.end) }
+    }
+    return out
+  }
+}

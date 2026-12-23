@@ -1,0 +1,9 @@
+# Sentences built the same way in a row read as a chant. This rule compares the number of parts in each, split at
+# commas, colons, semicolons, and dashes.
+extends: script
+message: "%s sentences in a row split into the same number of parts at commas and dashes. Vary one of them."
+level: warning
+scope: raw & doc(p) & ~doc(li, blockquote)
+script: |
+  rhythm := import("Plainsong/rhythm")
+  matches := rhythm.build(scope, 5, undefined)
