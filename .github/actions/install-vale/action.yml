@@ -7,8 +7,8 @@ runs:
     - name: Install Vale
       shell: bash
       env:
-        VALE_VERSION: 3.28.1
-        VALE_SHA256: 068954ad869ebec24b8dec6ebcd1cbb1fd5f5a83e966a35baedfae8b2cdc093a
+        VALE_VERSION: 3.32.0
+        VALE_SHA256: 2ef171fe912ba94b3d0c41460920140484704c78d5fcb21207b7279938124252
       run: |
         mkdir -p "$RUNNER_TEMP/vale"
         curl -sSfL -o "$RUNNER_TEMP/vale.tar.gz" "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
