@@ -1,0 +1,58 @@
+// Finds overloaded sentences: joined ideas, hedges, and prepositional phrases.
+vale := import("vale")
+prose := import("Plainsong/prose")
+
+// Each stretch of a sentence up to the next comma or semicolon, with the word that joins it on and the text after that.
+clause := vale.regex(`(?is)(?:\A|,\s+(which|so|but|while|where|leaving|making|giving|keeping|meaning|letting|forcing|ensuring|allowing|causing|(and))\b|[,;](?=\s|$))((?:(?![,;](?:\s|$)).)*)`)
+
+// How many ideas a sentence joins on after a comma. An "and" counts when its clause has three words or more and the
+// clause before it has five or more, which leaves out the end of a short list.
+joins := func(s) {
+  n := 0
+  before := 0
+  for c in clause.find(s) {
+    if c[1] != undefined && (c[2] == undefined || (before >= 5 && prose.words(c[3].text) >= 3)) { n++ }
+    before = prose.words(c[0].text)
+  }
+  return n
+}
+
+// Skips "May 5", which is a date.
+hedge := vale.regex(`(?i)\b(?!(?-i:May)\s+\d)(?:may|might|could|perhaps|possibly|likely|probably|generally|typically|usually|somewhat|arguably|tends\s+to|in\s+some\s+cases|appears\s+to|seems\s+to)\b`)
+
+// A phrase is a preposition and one to three words. "To" opens one only before a word such as "the", because "to ask" is
+// a verb. A comma, colon, semicolon, bracket, quote mark, or dash ends the chain.
+determiner := `(?:the|an?|this|that|these|those|its|their|his|her|our|my|your|each|every|any|all|no|one|two|three)`
+preposition := `(?:(?:of|in|on|for|from|with|by|at|about|under|over|to(?=\s+` + determiner + `(?![\w'’-])))(?![\w'’-]))`
+gap := `[^\w'’,;:()\[\]"“”—–-]+`
+word := `(?:(?!` + preposition + `)[\w'’-]+)`
+opening := preposition + `(?:` + gap + preposition + `)*`
+chain := vale.regex(`(?i)(?<![\w'’-])(?:` + opening + `(?:` + gap + word + `){1,3}` + gap + `)+` + preposition + `(?:` + gap + word + `){0,3}`)
+phrase := vale.regex(`(?i)(?<![\w'’-])` + opening)
+
+export {
+  // Sentences of `shortest` to `longest` words that join on at least `least` ideas.
+  joined: func(block, shortest, longest, least) {
+    out := []
+    for s in prose.sentences(block) {
+      if s.words >= shortest && s.words <= longest { out = prose.flag(out, joins(s.text), least, undefined, s.begin, s.end) }
+    }
+    return out
+  },
+
+  hedged: func(block, least, most) {
+    out := []
+    for s in prose.sentences(block) { out = prose.flag(out, len(hedge.find(s.text)), least, most, s.begin, s.end) }
+    return out
+  },
+
+  chained: func(block, least, most) {
+    out := []
+    for s in prose.sentences(block) {
+      for m in chain.find(s.text) {
+        out = prose.flag(out, len(phrase.find(m[0].text)), least, most, s.begin + m[0].begin, s.begin + m[0].end)
+      }
+    }
+    return out
+  }
+}

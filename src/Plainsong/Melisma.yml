@@ -1,0 +1,9 @@
+# A sentence can stay under a length cap and still carry three ideas. This rule flags a sentence of 20 to 30 words
+# that joins two or more ideas on after commas.
+extends: script
+message: "This sentence adds %s ideas after commas. Split it, or cut one."
+level: suggestion
+scope: raw & doc(p, li) & ~doc(blockquote, table, pre)
+script: |
+  density := import("Plainsong/density")
+  matches := density.joined(scope, 20, 30, 2)
