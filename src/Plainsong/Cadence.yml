@@ -1,0 +1,8 @@
+# Paragraphs of one height in a row read as a wall. This rule compares their heights once each wraps at 120 characters.
+extends: script
+message: "This is one of %s paragraphs in a row of about the same height. Vary their length."
+level: suggestion
+scope: raw
+script: |
+  rhythm := import("Plainsong/rhythm")
+  matches := rhythm.height(scope, blocks, 120, 3, 3)

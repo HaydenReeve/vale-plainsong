@@ -1,3 +1,168 @@
+- name: three paragraphs of two lines draw a suggestion
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+  contains: Plainsong.Cadence
+- name: two paragraphs of two lines pass
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+  absent: Plainsong.Cadence
+- name: one-line paragraphs pass
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The boats leave.
+
+    The gulls stay.
+
+    The rain comes.
+
+    The tide turns.
+  absent: Plainsong.Cadence
+- name: a taller paragraph breaks the run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low. Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+  absent: Plainsong.Cadence
+- name: a list breaks the run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    - An item.
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+  absent: Plainsong.Cadence
+- name: a rule breaks the run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    ---
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+  absent: Plainsong.Cadence
+- name: a heading breaks the run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    ## Section
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+  absent: Plainsong.Cadence
+- name: quoted paragraphs make no run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    > The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+    >
+    > Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+    >
+    > The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+  absent: Plainsong.Cadence
+- name: a run of four leaves the suggestion to the warning
+  rule: Cadence.yml
+  input: &four |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+  absent: Plainsong.Cadence
+- name: a quote indented under a paragraph breaks the run
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+      > Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+  absent: Plainsong.Cadence
+- name: line breaks in the source add no height
+  rule: Cadence.yml
+  input: |
+    # Title
+
+    The boats leave early,
+    and the gulls stay.
+
+    The rain comes later,
+    and the tide turns.
+
+    The nets dry slowly,
+    and the lamps go out.
+  absent: Plainsong.Cadence
+- name: five paragraphs of two lines are an error
+  rule: CadenceError.yml
+  input: &five |
+    # Title
+
+    The harbour wakes before the town does, and by first light the boats have already crossed the bar with their lamps still burning low.
+
+    Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
+
+    The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
+
+    By noon the quay is empty again except for the gulls, who walk its length like inspectors and find nothing that is worth reporting.
+
+    Rain comes most afternoons in the winter. It fills the barrels behind the smokehouse and keeps the lane too soft for a loaded cart.
+  contains: Plainsong.CadenceError
+- name: four paragraphs of two lines draw a warning
+  rule: CadenceWarning.yml
+  input: *four
+  contains: Plainsong.CadenceWarning
+- name: a run of five leaves the warning to the error
+  rule: CadenceWarning.yml
+  input: *five
+  absent: Plainsong.CadenceWarning
 - name: a paragraph of five sentences is too long
   rule: Fermata.yml
   input: |
@@ -207,6 +372,72 @@
 
     Block three.
   absent: Plainsong.Medley
+- name: four sentences of one length draw a suggestion
+  rule: Monotone.yml
+  input: |
+    The boats came home at dawn. A cook lit the stove early. Rain fell on the tin roof. Two dogs slept by the door.
+  contains: Plainsong.Monotone
+- name: three sentences of one length pass
+  rule: Monotone.yml
+  input: |
+    The boats came home at dawn. A cook lit the stove early. Rain fell on the tin roof.
+  absent: Plainsong.Monotone
+- name: a short sentence breaks the run
+  rule: Monotone.yml
+  input: |
+    The boats came home at dawn. A cook lit the stove early. Rain fell. Rain fell on the tin roof. Two dogs slept by the door.
+  absent: Plainsong.Monotone
+- name: a code span counts as one word
+  rule: Monotone.yml
+  input: |
+    The boats came home at `dawn or a little after`. A cook lit the stove early. Rain fell on the tin roof. Two dogs slept by the door.
+  contains: Plainsong.Monotone
+- name: sentences in separate paragraphs make no run
+  rule: Monotone.yml
+  input: |
+    The boats came home at dawn.
+
+    A cook lit the stove early.
+
+    Rain fell on the tin roof.
+
+    Two dogs slept by the door.
+  absent: Plainsong.Monotone
+- name: five sentences of one length draw a warning
+  rule: MonotoneWarning.yml
+  input: |
+    The boats came home at dawn. A cook lit the stove early. Rain fell on the tin roof. Two dogs slept by the door. The kettle sang for an hour.
+  contains: Plainsong.MonotoneWarning
+- name: four sentences of two parts draw a suggestion
+  rule: Strophic.yml
+  input: |
+    At dawn, the boats came home. The cook had been awake for hours, waiting on the bread. Rain fell, then stopped. Because nobody had fixed the gutter, the yard flooded again.
+  contains: Plainsong.Strophic
+- name: three sentences of two parts pass
+  rule: Strophic.yml
+  input: |
+    At dawn, the boats came home. The cook had been awake for hours, waiting on the bread. Rain fell, then stopped.
+  absent: Plainsong.Strophic
+- name: a sentence of three parts breaks the run
+  rule: Strophic.yml
+  input: |
+    At dawn, the boats came home. The cook had been awake for hours, waiting on the bread. The cook, half asleep, was late lighting the stove. Rain fell, then stopped. Because nobody had fixed the gutter, the yard flooded again.
+  absent: Plainsong.Strophic
+- name: a one-word label ends the run
+  rule: Strophic.yml
+  input: |
+    At dawn, the boats came home. The cook had been awake for hours, waiting on the bread. Later. Rain fell, then stopped. Because nobody had fixed the gutter, the yard flooded again.
+  absent: Plainsong.Strophic
+- name: a comma inside a number or a code span splits nothing
+  rule: Strophic.yml
+  input: |
+    The fleet landed 1,200 crates. The cook had been awake for hours, waiting on the bread. Rain fell, then stopped. The clerk ran `sort a, b` twice.
+  absent: Plainsong.Strophic
+- name: five sentences of two parts draw a warning
+  rule: StrophicWarning.yml
+  input: |
+    At dawn, the boats came home. The cook had been awake for hours, waiting on the bread. Rain fell, then stopped. Because nobody had fixed the gutter, the yard flooded again. Two dogs slept, unbothered.
+  contains: Plainsong.StrophicWarning
 - name: a section that opens on a list has no lead
   rule: Tacet.yml
   input: |
@@ -358,91 +589,3 @@
 
     - Item one.
   contains: Plainsong.Tacet
-- name: three paragraphs of one length in a row
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    One sentence again.
-  contains: Plainsong.Variation
-- name: a different length breaks the run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    Two sentences here. This is the second.
-
-    One sentence again.
-  absent: Plainsong.Variation
-- name: a list between paragraphs breaks the run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    - A list item.
-
-    One sentence again.
-  absent: Plainsong.Variation
-- name: paragraphs inside a code block do not make a run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    ```text
-    One sentence there.
-
-    One sentence again.
-    ```
-  absent: Plainsong.Variation
-- name: a table between paragraphs breaks the run
-  rule: Variation.yml
-  input: |
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    | A | B |
-    | --- | --- |
-    | 1 | 2 |
-
-    One sentence again.
-  absent: Plainsong.Variation
-- name: front matter is not read as paragraphs
-  rule: Variation.yml
-  input: |
-    ---
-    name: one. two.
-
-    description: one. two.
-
-    source: one. two.
-    ---
-    # Title
-
-    One sentence here.
-  absent: Plainsong.Variation
-- name: a run that ends a file with no final newline
-  rule: Variation.yml
-  input: |-
-    # Title
-
-    One sentence here.
-
-    One sentence there.
-
-    One sentence again.
-  contains: Plainsong.Variation
