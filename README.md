@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Square notes on a stave, one per sentence. A fifth note falls off the end, flagged by ParagraphLength.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Square notes on a stave, one per sentence. A fifth note falls off the end, flagged by Fermata.">
 </p>
 
 # Vale Plainsong
@@ -32,7 +32,7 @@ $ vale setup.md
 
  setup.md
  3:1   suggestion  This section opens without a lead. Open it with a one-sentence pitch.  Plainsong.LeadMissing
- 10:1  warning     This paragraph has 5.00 sentences. Keep it to four or fewer.           Plainsong.ParagraphLength
+ 10:1  warning     This paragraph has 5.00 sentences. Keep it to four or fewer.           Plainsong.Fermata
 
 ✖ 0 errors, 1 warning and 1 suggestion in 1 file.
 ```
@@ -53,7 +53,7 @@ Change one rule's level, or switch it off, by naming it under `[*.md]`.
 
 ```ini
 Plainsong.LeadWords = NO
-Plainsong.ParagraphLength = error
+Plainsong.Fermata = error
 ```
 
 ## The rules
@@ -62,13 +62,15 @@ The `Plainsong` style holds these rules.
 
 | Rule | Level | Flags |
 | --- | --- | --- |
+| `Fermata` | warning | A paragraph of more than four sentences |
+| `Incipit` | suggestion | A lead of two sentences, which may tighten to one |
+| `IncipitWarning` | warning | A lead of more than two sentences |
 | `LeadMissing` | suggestion | A section that opens on a list, a table, a quote, or a code block |
-| `LeadLong` | warning | A lead of more than two sentences |
-| `LeadTwo` | suggestion | A lead of two sentences, which may tighten to one |
 | `LeadWords` | suggestion | A lead longer than about 30 words |
-| `ParagraphLength` | warning | A paragraph of more than four sentences |
-| `SectionBlocks` | suggestion | The fifth block under one heading |
+| `Medley` | suggestion | The fifth block under one heading |
 | `Variation` | suggestion | The third paragraph in a row with the same sentence count |
+
+A Vale rule has one level, so a higher level is a separate rule, such as `IncipitWarning`. To switch a check off, switch off each of its rules.
 
 A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quotes, and code blocks each count as one block, starting with the lead, and the count starts again at every heading.
 
@@ -77,8 +79,8 @@ A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quo
 Know these limits before you trust a clean run.
 
 - **Lists that dodge a limit.** A long paragraph broken into list items passes the paragraph limit, and the list counts as one block. Keep a list for items that are a list.
-- **Other Markdown syntax.** `LeadMissing`, `SectionBlocks`, and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph.
-- **Sentence counts.** `Variation` counts a sentence at each full stop, question mark, or exclamation mark followed by a space or a line end, so an abbreviation such as "e.g." adds one. `LeadLong`, `LeadTwo`, and `ParagraphLength` use Vale's own sentence count, so the two can differ.
+- **Other Markdown syntax.** `LeadMissing`, `Medley`, and `Variation` read the raw file. They know `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph.
+- **Sentence counts.** `Variation` counts a sentence at each full stop, question mark, or exclamation mark followed by a space or a line end, so an abbreviation such as "e.g." adds one. `IncipitWarning`, `Incipit`, and `Fermata` use Vale's own sentence count, so the two can differ.
 
 ## Test
 

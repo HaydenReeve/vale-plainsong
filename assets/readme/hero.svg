@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">Vale Plainsong</title>
-  <desc id="desc">Vale rules for tapered Markdown, drawn as plainchant. Each paragraph is a four-line stave and each sentence is a square note. The lead holds one note, and the next paragraph holds five, so the fifth note falls off the stave, flagged by ParagraphLength.</desc>
+  <desc id="desc">Vale rules for tapered Markdown, drawn as plainchant. Each paragraph is a four-line stave and each sentence is a square note. The lead holds one note, and the next paragraph holds five, so the fifth note falls off the stave, flagged by Fermata.</desc>
 
   <defs>
     <g id="stave">
@@ -35,7 +35,7 @@
       <use href="#note" x="38" y="12"/><use href="#note" x="113" y="16"/><use href="#note" x="188" y="8"/><use href="#note" x="263" y="12"/>
       <path d="M300 0V24" stroke="#1F1B16" stroke-width="2"/>
       <rect x="331" y="9" width="14" height="14" fill="none" stroke="#B23A2E" stroke-width="3"/>
-      <text x="0" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#B23A2E">ParagraphLength</text>
+      <text x="0" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#B23A2E">Fermata</text>
     </g>
 
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="40" fill="#7A6F60" text-anchor="end">

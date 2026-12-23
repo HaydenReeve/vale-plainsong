@@ -1,45 +1,45 @@
 - name: a lead of three sentences is too long
-  rule: LeadLong.yml
+  rule: IncipitWarning.yml
   input: |
     # Title
 
     First sentence here. Second sentence here. Third sentence here.
-  contains: Plainsong.LeadLong
+  contains: Plainsong.IncipitWarning
 - name: a lead of two sentences is not too long
-  rule: LeadLong.yml
+  rule: IncipitWarning.yml
   input: |
     # Title
 
     First sentence here. Second sentence here.
-  absent: Plainsong.LeadLong
+  absent: Plainsong.IncipitWarning
 - name: a lead of two sentences draws a suggestion
-  rule: LeadTwo.yml
+  rule: Incipit.yml
   input: |
     ## Section
 
     First sentence here. Second sentence here.
-  contains: Plainsong.LeadTwo
+  contains: Plainsong.Incipit
 - name: a lead of one sentence passes
-  rule: LeadTwo.yml
+  rule: Incipit.yml
   input: |
     ## Section
 
     One sentence here.
 
     A later paragraph. With two sentences.
-  absent: Plainsong.LeadTwo
+  absent: Plainsong.Incipit
 - name: a paragraph of five sentences is too long
-  rule: ParagraphLength.yml
+  rule: Fermata.yml
   input: |
     One. Two. Three. Four. Five sentences here.
-  contains: Plainsong.ParagraphLength
+  contains: Plainsong.Fermata
 - name: a paragraph of four sentences passes
-  rule: ParagraphLength.yml
+  rule: Fermata.yml
   input: |
     One. Two. Three. Four sentences here.
-  absent: Plainsong.ParagraphLength
+  absent: Plainsong.Fermata
 - name: a section of five paragraphs is too long
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     # Title
 
@@ -52,9 +52,9 @@
     Block three.
 
     Block four.
-  contains: Plainsong.SectionBlocks
+  contains: Plainsong.Medley
 - name: a lead and three blocks pass
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     # Title
 
@@ -65,7 +65,7 @@
     Block two.
 
     Block three.
-  absent: Plainsong.SectionBlocks
+  absent: Plainsong.Medley
 - name: three paragraphs of one length in a row
   rule: Variation.yml
   input: |
@@ -102,7 +102,7 @@
     One sentence again.
   absent: Plainsong.Variation
 - name: a list counts as one block
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     # Title
 
@@ -115,9 +115,9 @@
     Block two.
 
     Block three.
-  absent: Plainsong.SectionBlocks
+  absent: Plainsong.Medley
 - name: a subheading starts a new count
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     # Title
 
@@ -134,9 +134,9 @@
     Block one.
 
     Block two.
-  absent: Plainsong.SectionBlocks
+  absent: Plainsong.Medley
 - name: front matter is not counted as blocks
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     ---
     name: sample
@@ -154,9 +154,9 @@
     Lead.
 
     Block one.
-  absent: Plainsong.SectionBlocks
+  absent: Plainsong.Medley
 - name: a table and a code block each count as one block
-  rule: SectionBlocks.yml
+  rule: Medley.yml
   input: |
     # Title
 
@@ -176,7 +176,7 @@
     ```
 
     Block three.
-  absent: Plainsong.SectionBlocks
+  absent: Plainsong.Medley
 - name: paragraphs inside a code block do not make a run
   rule: Variation.yml
   input: |
