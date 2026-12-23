@@ -70,11 +70,16 @@ The `Plainsong` style holds these rules.
 | `Incipit` | suggestion | A lead of two sentences, which may tighten to one |
 | `IncipitWarning` | warning | A lead of more than two sentences |
 | `Medley` | suggestion | The fifth block under one heading |
+| `Melisma` | suggestion | A sentence of 20 to 30 words that adds two or more ideas after commas, with words such as "which", "so", and "and" |
 | `Monotone` | suggestion | Four sentences in a row in one paragraph, where the longest has at most a quarter more words than the shortest |
 | `MonotoneWarning` | warning | Five or more in a row |
+| `Ostinato` | suggestion | Four prepositional phrases in a row |
+| `OstinatoWarning` | warning | Five or more in a row |
 | `Strophic` | suggestion | Four sentences in a row in one paragraph that split into the same number of parts at commas, colons, semicolons, and dashes |
 | `StrophicWarning` | warning | Five or more in a row |
 | `Tacet` | warning | A section that opens on a list, a table, a quote, a code block, a lone image, or a subheading |
+| `Waver` | suggestion | A sentence with two hedges, such as "could" and "possibly" |
+| `WaverWarning` | warning | A sentence with three or more hedges |
 
 A Vale rule has one level, so a higher level is a separate rule, such as `IncipitWarning`. To switch a check off, switch off each of its rules.
 
@@ -85,6 +90,7 @@ A lead is the paragraph straight after a heading. Paragraphs, lists, tables, quo
 Know these limits before you trust a clean run.
 
 - **Lists that dodge a limit.** A long paragraph broken into list items passes the paragraph limit, and the list counts as one block. Keep a list for items that are a list.
+- **Long sentences.** No rule here limits the length of a sentence, and `Melisma` stops at 30 words. Pair the style with a sentence length rule, such as `Microsoft.SentenceLength`.
 - **Other Markdown syntax.** `Medley` knows `#` headings, lists that start with `-` or a number, tables, quotes, code fenced with backticks, and YAML front matter. Anything else, such as a `*` list or a `~~~` fence, reads as a paragraph. `Tacet` misses a heading underlined with `===` or `---`, and takes a linked image or a row of images for a lead.
 - **Abbreviations.** One before a capital letter or a number, such as "Fig. 3", can count as the end of a sentence.
 

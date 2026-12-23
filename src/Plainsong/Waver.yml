@@ -1,0 +1,8 @@
+# One hedge states a doubt, and a second one blurs it.
+extends: script
+message: "This sentence hedges %s times. Keep one hedge, or none."
+level: suggestion
+scope: raw & doc(p, li) & ~doc(blockquote, table, pre)
+script: |
+  density := import("Plainsong/density")
+  matches := density.hedged(scope, 2, 2)

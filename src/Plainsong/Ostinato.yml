@@ -1,0 +1,8 @@
+# Prepositional phrases in a row, such as "the lid of the box on the shelf", make a reader hold each noun until the end.
+extends: script
+message: "%s prepositional phrases follow each other here. Move one, or split the sentence."
+level: suggestion
+scope: raw & doc(p, li) & ~doc(blockquote, table, pre)
+script: |
+  density := import("Plainsong/density")
+  matches := density.chained(scope, 4, 4)

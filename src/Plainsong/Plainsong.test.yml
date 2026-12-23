@@ -372,6 +372,31 @@
 
     Block three.
   absent: Plainsong.Medley
+- name: two ideas joined on after commas draw a suggestion
+  rule: Melisma.yml
+  input: |
+    The harbourmaster keeps a brass key for every shed, which hangs behind the office door, so the crews ask before they open anything.
+  contains: Plainsong.Melisma
+- name: one joined idea passes
+  rule: Melisma.yml
+  input: |
+    The harbourmaster keeps a brass key for every shed along the quay, which hangs behind the office door beside the old clock.
+  absent: Plainsong.Melisma
+- name: a short sentence with two joins passes
+  rule: Melisma.yml
+  input: |
+    The key hangs there, which helps, so the crews ask.
+  absent: Plainsong.Melisma
+- name: the end of a short list is not a joined idea
+  rule: Melisma.yml
+  input: |
+    The harbourmaster keeps the keys, the ledgers, and the lamps in one tall cupboard, which stands behind the office door beside the clock.
+  absent: Plainsong.Melisma
+- name: a list item can join too many ideas
+  rule: Melisma.yml
+  input: |
+    - The harbourmaster keeps a brass key for every shed, which hangs behind the office door, so the crews ask before they open anything.
+  contains: Plainsong.Melisma
 - name: four sentences of one length draw a suggestion
   rule: Monotone.yml
   input: |
@@ -408,6 +433,36 @@
   input: |
     The boats came home at dawn. A cook lit the stove early. Rain fell on the tin roof. Two dogs slept by the door. The kettle sang for an hour.
   contains: Plainsong.MonotoneWarning
+- name: four phrases in a row draw a suggestion
+  rule: Ostinato.yml
+  input: |
+    He left the key on the hook by the door of the shed at the quay.
+  contains: Plainsong.Ostinato
+- name: three phrases in a row pass
+  rule: Ostinato.yml
+  input: |
+    He left the key on the hook by the door of the shed.
+  absent: Plainsong.Ostinato
+- name: a comma ends the chain
+  rule: Ostinato.yml
+  input: |
+    He left the key on the hook by the door, of the shed at the quay.
+  absent: Plainsong.Ostinato
+- name: a verb after "to" is not a phrase
+  rule: Ostinato.yml
+  input: |
+    He went to ask about the key on the hook by the door.
+  absent: Plainsong.Ostinato
+- name: a link does not end the chain
+  rule: Ostinato.yml
+  input: |
+    He left the key on the [hook](hook.md) by the door of the shed at the quay.
+  contains: Plainsong.Ostinato
+- name: five phrases in a row draw a warning
+  rule: OstinatoWarning.yml
+  input: |
+    He left the key on the hook by the door of the shed at the end of the quay.
+  contains: Plainsong.OstinatoWarning
 - name: four sentences of two parts draw a suggestion
   rule: Strophic.yml
   input: |
@@ -589,3 +644,49 @@
 
     - Item one.
   contains: Plainsong.Tacet
+- name: two hedges draw a suggestion
+  rule: Waver.yml
+  input: |
+    The tide could possibly turn early.
+  contains: Plainsong.Waver
+- name: one hedge passes
+  rule: Waver.yml
+  input: |
+    The tide could turn early.
+  absent: Plainsong.Waver
+- name: a date in May is not a hedge
+  rule: Waver.yml
+  input: |
+    The ferry could sail on May 5.
+  absent: Plainsong.Waver
+- name: hedges in two sentences pass
+  rule: Waver.yml
+  input: |
+    The tide could turn early. The boats might wait.
+  absent: Plainsong.Waver
+- name: hedges in a quote pass
+  rule: Waver.yml
+  input: |
+    > The tide could possibly turn early.
+  absent: Plainsong.Waver
+- name: hedges in a quote inside a list item pass
+  rule: Waver.yml
+  input: |
+    - An item.
+
+      > The tide could possibly turn early.
+  absent: Plainsong.Waver
+- name: hedges in a table inside a list item pass
+  rule: Waver.yml
+  input: |
+    - An item.
+
+      | A | B |
+      | --- | --- |
+      | could | might |
+  absent: Plainsong.Waver
+- name: three hedges draw a warning
+  rule: WaverWarning.yml
+  input: |
+    The tide might possibly turn early, and it usually does.
+  contains: Plainsong.WaverWarning
