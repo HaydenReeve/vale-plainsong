@@ -110,7 +110,7 @@ Each top-level folder has one job.
 
 - `src/` holds the `Plainsong` style. The `.tengo` files hold the code its rules share. The test cases are in the same folder, so they ship in the package.
 - `assets/` holds the README art.
-- `.github/` holds the test, prose quality, leak guard, release, and Dependabot merge workflows, the action that installs Vale, the versions of the shared checks, and the pull request template.
+- `.github/` holds the test, prose quality, issue prose, leak guard, release, and Dependabot merge workflows, the action that installs Vale, the versions of the shared checks, and the pull request template.
 - `.githooks/` holds the leak guard.
 
 ## Contribute
