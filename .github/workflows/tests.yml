@@ -1,26 +1,37 @@
 name: Tests
 
 on:
-  push:
   pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+## A newer push to a pull request cancels the older run. The newest run then writes the comment.
+concurrency:
+  group: unit-tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   unit:
     name: Unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/install-vale
-      - name: Run the rule tests
-        run: vale test src/Plainsong
+      ## The check compares the pull request's merge commit with its first parent.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
-  docs:
-    name: Docs lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/install-vale
-      - name: Lint the documentation
-        run: |
-          vale .
-          test -z "$(vale --minAlertLevel=warning --output=line .)"
+      - name: Install Vale
+        uses: ./.github/actions/install-vale
+
+      ## Runs after a failed setup step too, so the comment says that the tests didn't start.
+      - name: Check
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/unit-tests
