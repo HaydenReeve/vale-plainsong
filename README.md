@@ -110,12 +110,12 @@ Each top-level folder has one job.
 
 - `src/` holds the `Plainsong` style. The `.tengo` files hold the code its rules share. The test cases are in the same folder, so they ship in the package.
 - `assets/` holds the README art.
-- `.github/` holds the CI and release workflows, the action that installs Vale, and the pull request template.
+- `.github/` holds the CI, leak guard, release, and Dependabot merge workflows, the action that installs Vale, the version of the shared leak guard check, and the pull request template.
 - `.githooks/` holds the leak guard.
 
 ## Contribute
 
-Before your first commit, switch on the [leak guard](.githooks/README.md#setup), which blocks commits and pushes that contain personal or machine-specific data.
+Before your first commit, switch on the [leak guard](.githooks/README.md#setup), which blocks commits and pushes that contain personal or machine-specific data. The shared `Leak guard` check in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) also reads every pull request, and a leak in its commits, title, or description blocks the merge.
 
 ## Licence
 
