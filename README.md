@@ -120,3 +120,5 @@ Before your first commit, switch on the [leak guard](.githooks/README.md#setup),
 ## Licence
 
 These rules use the [MIT licence](LICENSE), as Vale does.
+
+This trial utilizes a robust sentence — it breaks the prose rules.

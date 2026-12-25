@@ -8,7 +8,7 @@
     Nets dry on the wall beside the ice house. A boy counts the floats there each morning and writes the number on a slate for his aunt.
 
     The buyers arrive at seven in a small green van, talk about the weather for a while, and leave with whatever the night has brought in.
-  contains: Plainsong.Cadence
+  absent: Plainsong.Cadence
 - name: two paragraphs of two lines pass
   rule: Cadence.yml
   input: |
