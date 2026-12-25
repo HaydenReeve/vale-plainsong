@@ -6,4 +6,6 @@ runs:
   steps:
     - uses: HaydenReeve/.github/actions/unit-tests@v0.7.0
       with:
-        command: vale test src/Plainsong
+        command: |
+          vale test src/Plainsong
+          bash tests/package.sh

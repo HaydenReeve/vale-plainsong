@@ -9,14 +9,23 @@ jobs:
   release:
     name: Publish release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Package the style
-        working-directory: src
-        run: zip -r "$RUNNER_TEMP/Plainsong.zip" Plainsong
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Vale
+        uses: ./.github/actions/install-vale
+
+      ## Tests the style, then builds and tests `Plainsong.zip`. A failure here stops the release.
+      - name: Test
+        uses: ./.github/actions/unit-tests
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/Plainsong.zip" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" Plainsong.zip --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

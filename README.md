@@ -96,19 +96,23 @@ Know these limits before you trust a clean run.
 
 ## Test
 
-Run the style's test cases from the repository root.
+Run the style's test cases and the package test from the repository root.
 
 ```sh
 vale test src/Plainsong
+bash tests/package.sh
 ```
 
-The `Unit tests` check runs the same command with a pinned Vale 3 release on every pull request.
+The package test needs Python 3. It builds `Plainsong.zip`, installs it with `vale sync`, and checks what Vale reports on two short files.
+
+The `Unit tests` check runs the same commands with a pinned Vale 3 release on every pull request. A version tag runs them again, and the release publishes the zip only if they pass.
 
 ## Layout
 
 Each top-level folder has one job.
 
 - `src/` holds the `Plainsong` style. The `.tengo` files hold the code its rules share. The test cases are in the same folder, so they ship in the package.
+- `tests/` holds the script that builds and tests the package.
 - `assets/` holds the README art.
 - `.github/` holds the test, code quality, prose quality, issue prose, leak guard, release, and Dependabot merge workflows, the action that installs Vale, and the versions of the shared checks.
 - `.githooks/` holds the leak guard.
