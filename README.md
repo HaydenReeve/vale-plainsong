@@ -63,7 +63,7 @@ The `Plainsong` style holds these rules.
 
 | Rule | Level | Flags |
 | --- | --- | --- |
-| `Cadence` | suggestion | Three paragraphs in a row of about the same height, wrapped at 120 characters |
+| `Cadence` | suggestion | A run of three paragraphs of about the same height, wrapped at 120 characters |
 | `CadenceWarning` | warning | Four in a row |
 | `CadenceError` | error | Five or more in a row |
 | `Fermata` | warning | A paragraph of more than four sentences |
@@ -71,13 +71,13 @@ The `Plainsong` style holds these rules.
 | `IncipitWarning` | warning | A lead of more than two sentences |
 | `Medley` | suggestion | The fifth block under one heading |
 | `Melisma` | suggestion | A sentence of 20 to 30 words that adds two or more ideas after commas, with words such as "which", "so", and "and" |
-| `Monotone` | suggestion | Four sentences in a row in one paragraph, where the longest has at most a quarter more words than the shortest |
+| `Monotone` | suggestion | A run of four sentences in one paragraph, where the longest has at most a quarter more words than the shortest |
 | `MonotoneWarning` | warning | Five or more in a row |
-| `Ostinato` | suggestion | Four prepositional phrases in a row |
+| `Ostinato` | suggestion | A run of four prepositional phrases |
 | `OstinatoWarning` | warning | Five or more in a row |
-| `Strophic` | suggestion | Four sentences in a row in one paragraph that split into the same number of parts at commas, colons, semicolons, and dashes |
+| `Strophic` | suggestion | A run of four sentences in one paragraph that split into the same number of parts at commas, colons, semicolons, and dashes |
 | `StrophicWarning` | warning | Five or more in a row |
-| `Tacet` | warning | A section that opens on a list, a table, a quote, a code block, a lone image, or a subheading |
+| `Tacet` | warning | A section that opens on a list, a table, a quote, a code block, an image on its own, or a subheading |
 | `Waver` | suggestion | A sentence with two hedges, such as "could" and "possibly" |
 | `WaverWarning` | warning | A sentence with three or more hedges |
 
