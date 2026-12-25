@@ -1,2 +1,4 @@
 # The rules that `vale sync` downloads.
 .vale/
+# The package that `tests/package.sh` builds.
+Plainsong.zip
