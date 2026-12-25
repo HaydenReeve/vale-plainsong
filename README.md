@@ -105,7 +105,7 @@ bash tests/package.sh
 
 The package test needs Python 3. It builds `Plainsong.zip`, installs it with `vale sync`, and checks what Vale reports on two short files.
 
-The `Unit tests` check runs the same commands with a pinned Vale 3 release on every pull request. A version tag runs them again, and the release publishes the zip only if they pass.
+The `Unit tests` check runs the same commands with a pinned Vale 3 release on each pull request that changes more than Markdown. A version tag runs them again, and the release publishes the zip only if they pass.
 
 ## Layout
 

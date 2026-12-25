@@ -3,7 +3,8 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      ## A pre-release tag, such as `v1.2.3-preview0`, publishes nothing.
+      - "v[0-9]+.[0-9]+.[0-9]+"
 
 jobs:
   release:

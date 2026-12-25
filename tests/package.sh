@@ -29,7 +29,9 @@ lint() (cd "$user" && vale --no-global --output=line "$@" 2>&1)
 output=$(lint sync && diff -r src/Plainsong "$user/styles/Plainsong" 2>&1) || fail package_installs_every_file "$output"
 echo "pass package_installs_every_file"
 
-output=$(lint long.md) && [[ $output == *Plainsong.Fermata* ]] || fail package_flags_a_long_paragraph "$output"
+## Vale fails here when the rule is an error, and the finding is what matters.
+output=$(lint long.md) || true
+[[ $output == *Plainsong.Fermata* ]] || fail package_flags_a_long_paragraph "$output"
 echo "pass package_flags_a_long_paragraph"
 
 output=$(lint clean.md) && [[ -z $output ]] || fail package_passes_clean_text "$output"
