@@ -123,4 +123,4 @@ Before your first commit, switch on the [leak guard](.githooks/README.md#setup),
 
 ## Licence
 
-These rules use the [MIT licence](LICENSE), as Vale does.
+This repository uses the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`). See [LICENSE](LICENSE).
