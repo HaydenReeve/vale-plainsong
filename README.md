@@ -115,11 +115,10 @@ Each top-level folder has one job.
 - `tests/` holds the script that builds and tests the package.
 - `assets/` holds the README art.
 - `.github/` holds the test, code quality, prose quality, issue prose, leak guard, release, and Dependabot merge workflows, the action that installs Vale, and the versions of the shared checks.
-- `.githooks/` holds the leak guard.
 
 ## Contribute
 
-Before your first commit, switch on the [leak guard](.githooks/README.md#setup), which blocks commits and pushes that contain personal or machine-specific data. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, a new linter finding, or new text that breaks the prose rules blocks the merge.
+Before your first commit, switch on the [leak guard](https://github.com/HaydenReeve/.github/blob/main/.githooks/README.md#setup), which blocks commits and pushes that contain personal or machine-specific data. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, a new linter finding, or new text that breaks the prose rules blocks the merge.
 
 ## Licence
 
